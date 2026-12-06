@@ -17,7 +17,7 @@ App [ fill = "#111111", textColor = whitesmoke,
     page: View [ width = 100%, height = 100%, scrolls = y,
         content: View [ width = 100%, padding = 32,
             layout: SimpleLayout [ axis = y, spacing = 24 ],
-            Text [ text = "Thanksgiving 2027", fontSize = 36, fontWeight = semibold ],
+            Text [ text = "Thanksgiving 2026", fontSize = 36, fontWeight = semibold ],
             grid: View [ width = 100%, datapath = { app.photos.value },
                 layout: WrappingLayout [ spacing = 16, rowSpacing = 16 ],
                 Thumb [ datapath = :items[] ]

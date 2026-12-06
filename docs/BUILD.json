@@ -5,7 +5,7 @@
     "id": "../../Thanksgiving2026/gallery.declare",
     "kind": "file",
     "v": {
-     "hash": "dd483d6d471624b3",
+     "hash": "e8e498a0c742afa4",
      "size": 1582
     }
    },
@@ -31,6 +31,14 @@
     "v": {
      "hash": "007003d433289599",
      "size": 18087
+    }
+   },
+   {
+    "id": "../../Thanksgiving2026/README.md",
+    "kind": "file",
+    "v": {
+     "hash": "3d691fe516ef5cb8",
+     "size": 635
     }
    },
    {

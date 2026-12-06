@@ -1,4 +1,4 @@
-# Thanksgiving 2027 photo gallery
+# Thanksgiving 2026 photo gallery
 
 Built with [Declare](https://github.com/davidtemkin/declarelang).
 
