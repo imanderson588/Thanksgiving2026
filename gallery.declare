@@ -9,9 +9,9 @@ App [ fill = "#111111", textColor = whitesmoke,
     caption: string = "",
 
     photos: Dataset { { "items": [
-        { "file": "photo1.jpg", "title": "First light" },
-        { "file": "photo2.jpg", "title": "Harbour" },
-        { "file": "photo3.jpg", "title": "Old town" }
+        { "file": "Aidan1.jpg", "title": "Aidan" },
+        { "file": "drive1.jpg", "title": "Drive" },
+        { "file": "steph1.jpg", "title": "Steph" }
     ] } },
 
     page: View [ width = 100%, height = 100%, scrolls = y,
