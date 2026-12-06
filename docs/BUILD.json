@@ -5,8 +5,8 @@
     "id": "../../Thanksgiving2026/gallery.declare",
     "kind": "file",
     "v": {
-     "hash": "f18925ffab87bc8d",
-     "size": 1571
+     "hash": "d8500fca6f458c13",
+     "size": 2557
     }
    },
    {
@@ -26,19 +26,27 @@
     }
    },
    {
-    "id": "library/wrappinglayout.declare",
-    "kind": "file",
-    "v": {
-     "hash": "007003d433289599",
-     "size": 18087
-    }
-   },
-   {
     "id": "../../Thanksgiving2026/README.md",
     "kind": "file",
     "v": {
-     "hash": "3d691fe516ef5cb8",
-     "size": 635
+     "hash": "220f24b17bc216db",
+     "size": 821
+    }
+   },
+   {
+    "id": "../../Thanksgiving2026/fonts/OFL.txt",
+    "kind": "file",
+    "v": {
+     "hash": "9229b68dc656c474",
+     "size": 4389
+    }
+   },
+   {
+    "id": "../../Thanksgiving2026/fonts/Pacifico-Regular.ttf",
+    "kind": "file",
+    "v": {
+     "hash": "1147e572c647527b",
+     "size": 329380
     }
    },
    {
@@ -943,6 +951,22 @@
     "v": {
      "hash": "aa5ed348d684ee78",
      "size": 9393
+    }
+   },
+   {
+    "id": "runtime/dist/face-literal.js",
+    "kind": "file",
+    "v": {
+     "hash": "f9f0a5417d8a0456",
+     "size": 4776
+    }
+   },
+   {
+    "id": "runtime/dist/font.js",
+    "kind": "file",
+    "v": {
+     "hash": "0b7aecc6b813aa10",
+     "size": 16926
     }
    },
    {
