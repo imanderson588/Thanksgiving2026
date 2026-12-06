@@ -5,8 +5,8 @@
     "id": "../../Thanksgiving2026/gallery.declare",
     "kind": "file",
     "v": {
-     "hash": "e8e498a0c742afa4",
-     "size": 1582
+     "hash": "f18925ffab87bc8d",
+     "size": 1571
     }
    },
    {
@@ -47,6 +47,30 @@
     "v": {
      "hash": "cbf29ce484222325",
      "size": 0
+    }
+   },
+   {
+    "id": "../../Thanksgiving2026/photos/Aidan1.jpg",
+    "kind": "file",
+    "v": {
+     "hash": "399dec95134b30aa",
+     "size": 22300420
+    }
+   },
+   {
+    "id": "../../Thanksgiving2026/photos/drive1.jpg",
+    "kind": "file",
+    "v": {
+     "hash": "e56ff226e6742262",
+     "size": 15136330
+    }
+   },
+   {
+    "id": "../../Thanksgiving2026/photos/steph1.jpg",
+    "kind": "file",
+    "v": {
+     "hash": "a01ef1f418a59004",
+     "size": 14907213
     }
    },
    {
