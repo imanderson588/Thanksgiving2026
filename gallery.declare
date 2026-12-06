@@ -1,10 +1,33 @@
 // Photo gallery — add photos by editing the Dataset below
-class Thumb [ width = 300, height = 220, fill = "#1c1c1c", cursor = "pointer",
+
+// Mosaic: tiles of varied heights, each dropped into the shortest column
+class Mosaic extends Layout [
+    minColumn: number = 260,
+    gap: number = 14,
+    shapes: any = { [1.35, 0.8, 1.1, 0.95, 1.5, 0.75, 1.2] },
+    place() {
+        const w = this.contentExtent("width")
+        const cols = Math.max(1, Math.floor((w + this.gap) / (this.minColumn + this.gap)))
+        const cw = (w - (cols - 1) * this.gap) / cols
+        const tops = new Array(cols).fill(0)
+        return this.laid().map((c, i) => {
+            let col = 0
+            for (let k = 1; k < cols; k++) if (tops[k] < tops[col]) col = k
+            const h = Math.round(cw * this.shapes[i % this.shapes.length])
+            const box = { x: col * (cw + this.gap), y: tops[col], w: cw, h: h }
+            tops[col] += h + this.gap
+            return box
+            })
+        }
+    ]
+
+class Thumb [ fill = "#1c1c1c", cornerRadius = 10, cursor = "pointer",
     pic: Image [ width = 100%, height = 100%, source = { "photos/" + :file }, fit = cover ],
     onClick() { app.selected = :file; app.caption = :title }
     ]
 
 App [ fill = "#111111", textColor = whitesmoke,
+    fun: Font [ FontFace [ src = "fonts/Pacifico-Regular.ttf" ] ],
     selected: string = "",
     caption: string = "",
 
@@ -17,9 +40,10 @@ App [ fill = "#111111", textColor = whitesmoke,
     page: View [ width = 100%, height = 100%, scrolls = y,
         content: View [ width = 100%, padding = 32,
             layout: SimpleLayout [ axis = y, spacing = 24 ],
-            Text [ text = "Thanksgiving 2026", fontSize = 36, fontWeight = semibold ],
+            Text [ text = "Thanksgiving 2026", fontSize = 52,
+                fontFamily = { [app.fun, "cursive"] }, textColor = "#F4A259" ],
             grid: View [ width = 100%, datapath = { app.photos.value },
-                layout: WrappingLayout [ spacing = 16, rowSpacing = 16 ],
+                layout: Mosaic [ ],
                 Thumb [ datapath = :items[] ]
                 ]
             ]
@@ -31,6 +55,7 @@ App [ fill = "#111111", textColor = whitesmoke,
         onClick() { app.selected = "" },
         big: Image [ x = center, y = center, width = 90%, height = 85%,
             source = { "photos/" + app.selected }, fit = contain ],
-        Text [ x = center, y = { parent.height - 40 }, text = { app.caption }, fontSize = 18 ]
+        Text [ x = center, y = { parent.height - 40 }, text = { app.caption }, fontSize = 26,
+            fontFamily = { [app.fun, "cursive"] } ]
         ]
     ]
