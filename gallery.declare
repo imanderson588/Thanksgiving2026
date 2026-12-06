@@ -1,0 +1,36 @@
+// Photo gallery — add photos by editing the Dataset below
+class Thumb [ width = 300, height = 220, fill = "#1c1c1c", cursor = "pointer",
+    pic: Image [ width = 100%, height = 100%, source = { "photos/" + :file }, fit = cover ],
+    onClick() { app.selected = :file; app.caption = :title }
+    ]
+
+App [ fill = "#111111", textColor = whitesmoke,
+    selected: string = "",
+    caption: string = "",
+
+    photos: Dataset { { "items": [
+        { "file": "photo1.jpg", "title": "First light" },
+        { "file": "photo2.jpg", "title": "Harbour" },
+        { "file": "photo3.jpg", "title": "Old town" }
+    ] } },
+
+    page: View [ width = 100%, height = 100%, scrolls = y,
+        content: View [ width = 100%, padding = 32,
+            layout: SimpleLayout [ axis = y, spacing = 24 ],
+            Text [ text = "Thanksgiving 2027", fontSize = 36, fontWeight = semibold ],
+            grid: View [ width = 100%, datapath = { app.photos.value },
+                layout: WrappingLayout [ spacing = 16, rowSpacing = 16 ],
+                Thumb [ datapath = :items[] ]
+                ]
+            ]
+        ],
+
+    // Lightbox: click a photo to enlarge, click anywhere to close
+    lightbox: View [ width = 100%, height = 100%, fill = "#000000ee",
+        visible = { app.selected != "" },
+        onClick() { app.selected = "" },
+        big: Image [ x = center, y = center, width = 90%, height = 85%,
+            source = { "photos/" + app.selected }, fit = contain ],
+        Text [ x = center, y = { parent.height - 40 }, text = { app.caption }, fontSize = 18 ]
+        ]
+    ]
